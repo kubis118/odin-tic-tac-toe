@@ -1,4 +1,4 @@
-function Gameboard() {
+function GameBoard() {
   let board = [
     ["", "", ""],
     ["", "", ""],

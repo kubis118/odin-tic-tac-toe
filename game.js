@@ -1,11 +1,18 @@
 function GameController(player1, player2, gameBoard) {
   let currentPlayer = player1;
-  let gameActive = false;
+  let gameActive = true;
 
   const startGame = () => {
     currentPlayer = player1;
     gameBoard.clearBoard();
     gameActive = true;
+  };
+
+  const resetGame = () => {
+    startGame();
+    player1.resetScore();
+    player2.resetScore();
+    displayController.renderBoard();
   };
 
   const switchPlayer = () => {
@@ -17,32 +24,35 @@ function GameController(player1, player2, gameBoard) {
   const getCurrentPlayer = () => currentPlayer;
 
   const playRound = (position) => {
-    const row = position[0];
-    const column = position[1];
+    if (gameActive) {
+      const row = position[0];
+      const column = position[1];
 
-    const placedMark = gameBoard.placeMark(
-      row,
-      column,
-      currentPlayer.playerMark,
-    );
+      const placedMark = gameBoard.placeMark(
+        row,
+        column,
+        currentPlayer.playerMark,
+      );
 
-    if (placedMark) {
-      let winner = gameBoard.checkWinner();
-      if (winner) {
-        //! refracture this so it finds the correct player based on winning mark!
-        winner === "X" ? (winner = player1) : (winner = player2);
+      if (placedMark) {
+        let winner = gameBoard.checkWinner();
+        if (winner) {
+          winner === player1.playerMark
+            ? (winner = player1)
+            : (winner = player2);
 
-        console.log(`The winner is ${winner.playerName}!`);
-        winner.increaseScore();
-        gameActive = false;
-      } else if (gameBoard.checkTie()) {
-        console.log("It's a tie!");
-        gameActive = false;
-      } else {
-        switchPlayer();
+          console.log(`The winner is ${winner.playerName}!`);
+          winner.increaseScore();
+          gameActive = false;
+        } else if (gameBoard.checkTie()) {
+          console.log("It's a tie!");
+          gameActive = false;
+        } else {
+          switchPlayer();
+        }
       }
     }
   };
 
-  return { startGame, switchPlayer, playRound, getCurrentPlayer };
+  return { startGame, switchPlayer, playRound, getCurrentPlayer, resetGame };
 }

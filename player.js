@@ -5,6 +5,7 @@ function Player(name, mark) {
 
   const increaseScore = () => playerScore++;
   const getScore = () => playerScore;
+  const resetScore = () => (playerScore = 0);
 
-  return { playerName, playerMark, increaseScore, getScore };
+  return { playerName, playerMark, increaseScore, getScore, resetScore };
 }

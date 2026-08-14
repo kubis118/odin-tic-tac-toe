@@ -14,10 +14,20 @@ function DisplayController(gameController) {
       for (let j = 0; j < board[i].length; j++) {
         const element = board[i][j];
         const cell = document.getElementById(`${i}${j}`);
-        cell.textContent = element;
+        cell.lastElementChild.textContent = element;
       }
     }
+
+    const scorePlayer1 = (document.querySelector("#player1-score").textContent =
+      player1.getScore());
+
+    const scorePlayer2 = (document.querySelector("#player2-score").textContent =
+      player2.getScore());
   };
 
-  return { handleClick, renderBoard };
+  const renderPlayerNames = () => {
+    document.querySelector("#player1-name").textContent = player1.playerName;
+    document.querySelector("#player2-name").textContent = player2.playerName;
+  };
+  return { handleClick, renderBoard, renderPlayerNames };
 }

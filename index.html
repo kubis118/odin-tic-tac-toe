@@ -8,16 +8,34 @@
   </head>
   <body>
     <div class="container">
-      <div class="cell" id="00"></div>
-      <div class="cell" id="01"></div>
-      <div class="cell" id="02"></div>
-      <div class="cell" id="10"></div>
-      <div class="cell" id="11"></div>
-      <div class="cell" id="12"></div>
-      <div class="cell" id="20"></div>
-      <div class="cell" id="21"></div>
-      <div class="cell" id="22"></div>
+      <h1>Tic Tac Toe</h1>
+      <div class="container-players">
+        <div class="container-player1">
+          <h2 id="player1-name">Player 1</h2>
+          <h3 id="player1-score">0</h3>
+        </div>
+        <div class="container-player2">
+          <h2 id="player2-name">Player 2</h2>
+          <h3 id="player2-score">0</h3>
+        </div>
+      </div>
+      <div class="cell-container">
+        <div class="cell" id="00"><h2></h2></div>
+        <div class="cell" id="01"><h2></h2></div>
+        <div class="cell" id="02"><h2></h2></div>
+        <div class="cell" id="10"><h2></h2></div>
+        <div class="cell" id="11"><h2></h2></div>
+        <div class="cell" id="12"><h2></h2></div>
+        <div class="cell" id="20"><h2></h2></div>
+        <div class="cell" id="21"><h2></h2></div>
+        <div class="cell" id="22"><h2></h2></div>
+      </div>
+      <div class="container-btns">
+        <button class="start-game">Start</button>
+        <button class="reset-game">Reset</button>
+      </div>
     </div>
+
     <script src="gameboard.js"></script>
     <script src="player.js"></script>
     <script src="game.js"></script>
